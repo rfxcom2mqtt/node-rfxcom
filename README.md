@@ -16,6 +16,26 @@ This package uses [serialport-rs](https://github.com/DragonWork/node-serialport-
 serial I/O binding (Node-API 8), in place of the legacy `serialport` package. This is required for
 compatibility with Node.js 26, where the older C++ bindings can stall serial I/O.
 
+TypeScript
+----------
+Type declarations are bundled with the package (`"types": "./lib/index.d.ts"`), so consumers get
+IntelliSense and type-checking automatically. No `@types` package is required.
+
+Example:
+
+<pre>
+import { RfxCom, Lighting1, lighting1 } from '@rfxcom2mqtt/rfxcom';
+
+const rfxtrx = new RfxCom("/dev/ttyUSB0", { debug: true });
+
+const lights = new Lighting1(rfxtrx, lighting1.X10);
+lights.switchOn("A/1");
+
+rfxtrx.initialise(() => {
+    console.log("Device initialised");
+});
+</pre>
+
 Note
 ----
 
@@ -26,10 +46,7 @@ To Use
 ------
 
 <pre>
-var rfxcom = require('@rfxcom2mqtt/rfxcom'),
-    pg = require('pg').native,
-    conString = "pg://user:password@localhost/user",
-    client = new pg.Client(conString);
+var rfxcom = require('@rfxcom2mqtt/rfxcom');
 
 var rfxtrx = new rfxcom.RfxCom("/dev/ttyUSB0", {debug: true});
 
@@ -42,14 +59,6 @@ rfxtrx.on("security1", function (evt) {
   } else if (evt.deviceStatus === rfxcom.security.NOMOTION) {
     console.log("Device %s %s reported motion stopped.", evt.subtype, evt.id);
   }
-});
-
-rfxtrx.on("elec2", function (evt) {
-  // Requires a PostgreSQL table
-  // CREATE TABLE energy (recorded_time timestamp DEFAULT NOW(),
-  //                      device_id VARCHAR, current_watts FLOAT)
-  client.query("INSERT INTO energy(device_id, current_watts) values($1, $2)",
-                [evt.id, evt.currentWatts]);
 });
 
 rfxtrx.initialise(function () {

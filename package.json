@@ -5,6 +5,17 @@
     "Max Hadley <max@susato.co.uk>",
     "Kevin McDermott <kevin@bigkevmcd.com>"
   ],
+  "main": "index.js",
+  "types": "./lib/index.d.ts",
+  "files": [
+    "bin",
+    "lib",
+    "index.js",
+    "README.md",
+    "changelog.md",
+    "DeviceCommands.md",
+    "LICENSE"
+  ],
   "engines": {
     "node": ">=22.0.0 <27.0.0"
   },
@@ -14,8 +25,9 @@
     "serialport-rs": "^1.3.0"
   },
   "devDependencies": {
+    "@types/node": "^20.0.0",
     "jasmine": "^4.5.0",
-    "jshint": "^2.11.1"
+    "jshint": "^0.5.9"
   },
   "scripts": {
     "test": "jasmine",
