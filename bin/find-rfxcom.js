@@ -4,15 +4,14 @@
 // Lists all RFXCOM devices found by serialport
 
 const
-    rfxcom = require('../');
+    rfxcom = require('../'),
+    { SerialPort } = require("serialport-rs");
 
 console.log("Scanning for RFXCOM devices...");
 let devices = [],
     headerPrinted = false;
-rfxcom.RfxCom.list(function (err, ports) {
-    if (err) {
-        console.log("Scan failed - " + err.message);
-    } else if (ports.length === 0) {
+SerialPort.list().then(ports => {
+    if (ports.length === 0) {
         console.log("  None found")
     } else {
         ports.forEach(port => {
@@ -48,5 +47,7 @@ rfxcom.RfxCom.list(function (err, ports) {
             devices.push(device);
         });
     }
+}).catch(err => {
+    console.log("Scan failed - " + err.message);
 });
 
