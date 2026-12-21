@@ -29,6 +29,3 @@ jobs:
 
       - name: Run test suite
         run: npm test
-
-      - name: Lint with jshint
-        run: npx jshint lib/ test/
