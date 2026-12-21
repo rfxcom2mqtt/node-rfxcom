@@ -5,10 +5,16 @@ To install
 ----------
 
 <pre>
-  npm install rfxcom
+  npm install @rfxcom2mqtt/rfxcom
 </pre>
 
-Depends on serialport ^11.0.0, date-format ^4.0.0, and queue ^6.0.0
+Depends on serialport-rs ^1.3.0, date-format ^4.0.0, and queue ^6.0.0
+
+Requires Node.js >= 22.0.0 and < 27.0.0 (tested on Node 22, 24, and 26).
+
+This package uses [serialport-rs](https://github.com/DragonWork/node-serialport-rs), a Rust-backed
+serial I/O binding (Node-API 8), in place of the legacy `serialport` package. This is required for
+compatibility with Node.js 26, where the older C++ bindings can stall serial I/O.
 
 Note
 ----
@@ -20,7 +26,7 @@ To Use
 ------
 
 <pre>
-var rfxcom = require('rfxcom'),
+var rfxcom = require('@rfxcom2mqtt/rfxcom'),
     pg = require('pg').native,
     conString = "pg://user:password@localhost/user",
     client = new pg.Client(conString);
@@ -78,7 +84,7 @@ LightwaveRf
 LightwaveRf devices use the Lighting5 transmitter:
 
 <pre>
-var rfxcom = require('rfxcom');
+var rfxcom = require('@rfxcom2mqtt/rfxcom');
 
 var rfxtrx = new rfxcom.RfxCom("/dev/ttyUSB0", {debug: true}),
     lightwaverf = new rfxcom.Lighting5(rfxtrx, rfxcom.lighting5.LIGHTWAVERF);
